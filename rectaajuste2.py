@@ -2,6 +2,12 @@ import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
 
+def ecuacion_recta(m, h):
+    if h >= 0:
+        return rf"y={m:.3f}x+{h:.3f}"
+    else:
+        return rf"y={m:.3f}x-{abs(h):.3f}"
+
 st.set_page_config(page_title="Ajuste lineal", layout="centered")
 
 # ---------------------------------------------------
@@ -245,9 +251,8 @@ if st.session_state.mostrar and st.session_state.ajuste:
 
         st.write("### Mínimos cuadrados")
 
-        st.latex(
-            rf"y={a:.3f}x+{b:.3f}"
-        )
+        st.latex(ecuacion_recta(st.session_state.pendiente,
+                        st.session_state.ordenada))
 
         st.write(
             f"Suma de cuadrados: **{ss:.4f}**"
