@@ -251,8 +251,7 @@ if st.session_state.mostrar and st.session_state.ajuste:
 
         st.write("### Mínimos cuadrados")
 
-        st.latex(ecuacion_recta(st.session_state.pendiente,
-                        st.session_state.ordenada))
+        st.latex(ecuacion_recta(a, b))
 
         st.write(
             f"Suma de cuadrados: **{ss:.4f}**"
